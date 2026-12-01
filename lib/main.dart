@@ -1,4 +1,4 @@
-import 'package:expense_tracker/Features/splash/presentation/views/splash_view.dart';
+import 'package:expense_tracker/Features/auth/presentation/login_view.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       theme: ThemeData.light(),
-      home: const SplashView(),
+      home: const LoginView(),
     );
   }
 }

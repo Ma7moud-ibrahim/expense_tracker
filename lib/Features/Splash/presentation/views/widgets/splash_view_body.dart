@@ -1,5 +1,5 @@
 import 'package:expense_tracker/Features/splash/presentation/views/widgets/onboarding_navigation_controls.dart';
-import 'package:expense_tracker/Features/splash/presentation/views/widgets/onboarding_page.dart';
+import 'package:expense_tracker/core/widgets/feature_header.dart';
 import 'package:flutter/material.dart';
 
 class SplashViewBoody extends StatefulWidget {
@@ -27,19 +27,19 @@ class _SplashViewBoodyState extends State<SplashViewBoody> {
             controller: _pageController,
             children: const [
               Center(
-                child: OnboardingPage(
+                child: FeatureHeader(
                   icon: Icons.attach_money,
                   title: 'Welcome to Expense Tracker',
                   subtitle: 'Your personal finance companion',
                 ),
               ),
-              OnboardingPage(
+              FeatureHeader(
                 icon: Icons.trending_up,
                 title: 'Track Your Income',
                 subtitle: 'Log your salary and side income in seconds',
                 chips: ['Salary', 'Freelance', 'Gifts'],
               ),
-              OnboardingPage(
+              FeatureHeader(
                 icon: Icons.pie_chart_outline,
                 title: 'Control Your Expenses',
                 subtitle: 'Set a monthly budget and see where your money goes',
