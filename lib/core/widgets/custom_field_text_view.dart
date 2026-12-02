@@ -7,12 +7,13 @@ class CustomFieldTextView extends StatefulWidget {
     required this.hintText,
     this.suffix,
     required this.keyboardType,
+    required this.hintFeild,
   });
 
   final String hintText;
   final IconData? suffix;
   final TextInputType keyboardType;
-
+  final String hintFeild;
   @override
   State<CustomFieldTextView> createState() => _CustomFieldTextViewState();
 }
@@ -42,6 +43,7 @@ class _CustomFieldTextViewState extends State<CustomFieldTextView> {
         keyboardType: widget.keyboardType,
 
         decoration: InputDecoration(
+          hintText: widget.hintFeild,
           label: Text(
             widget.hintText,
             style: const TextStyle(

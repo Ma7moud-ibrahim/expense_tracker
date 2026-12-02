@@ -24,10 +24,12 @@ class LoginViewBody extends StatelessWidget {
             ),
             CustomFieldTextView(
               hintText: 'Email',
+              hintFeild: "name@email.com",
               keyboardType: TextInputType.emailAddress,
             ),
             CustomFieldTextView(
               hintText: 'Password',
+              hintFeild: "Enter your password",
               suffix: Icons.visibility,
               keyboardType: TextInputType.visiblePassword,
             ),

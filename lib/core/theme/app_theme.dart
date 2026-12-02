@@ -5,7 +5,7 @@ class AppColors {
   static const primary = Color(0xFF5B5BD6);
   static const background = Color(0xFFF7F8FA);
   static const text = Color(0xFF1B1D2A);
-  static const muted = Color(0xFF8A8FA3);
+  static final muted = const Color(0xFFF7F8FA).withAlpha(240);
   static const income = Color(0xFF3DBE8B);
   static const expense = Color(0xFFE5484D);
 }
