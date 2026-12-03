@@ -73,7 +73,7 @@ class _AppRouteState extends State<AppRoute> {
 
       bottomNavigationBar: AnimatedNotchBottomBar(
         notchBottomBarController: _notchController,
-        color: Colors.grey.shade300,
+        color: Colors.white,
         showLabel: true,
         textOverflow: TextOverflow.visible,
         maxLine: 1,
