@@ -23,7 +23,7 @@ class _CategoryFiltersState extends State<CategoryFilters> {
           return Padding(
             padding: const EdgeInsets.only(right: 10),
             child: ChoiceChip(
-              label: Text(category),
+              label: Text(category, style: TextStyle(fontSize: 16)),
               selected: isSelected,
               onSelected: (selected) {
                 setState(() {

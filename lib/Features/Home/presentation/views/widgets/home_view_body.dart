@@ -11,54 +11,56 @@ class HomeViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          HomeHeader(
-            name: "Ahmed",
-            month: 'January',
-            userImage: 'lib/core/assets/images/logo_app_Indigo.png',
-          ),
-          BudgetCard(),
-          Center(child: CategoryFilters()),
-          const SizedBox(height: 25),
-          Text(
-            'Recent expenses',
-            style: AppTextStyles.onPrimarySmall.copyWith(
-              color: Colors.black,
-              fontSize: 19,
-              fontWeight: FontWeight.w600,
-              fontFamily: 'Regular',
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            HomeHeader(
+              name: "Ahmed",
+              month: 'January',
+              userImage: 'lib/core/assets/images/logo_app_Indigo.png',
             ),
-          ),
-          const SizedBox(height: 10),
-          ListItemExpenses(
-            leading: FontAwesomeIcons.utensils,
-            title: 'Lunch',
-            subtitle: 'Food',
-            trailing: -50.0,
-          ),
-          ListItemExpenses(
-            leading: FontAwesomeIcons.car,
-            title: 'Uber',
-            subtitle: 'Transportation',
-            trailing: 50.0,
-          ),
-          ListItemExpenses(
-            leading: FontAwesomeIcons.bolt,
-            title: 'Electricity',
-            subtitle: 'Bills',
-            trailing: -100,
-          ),
-          ListItemExpenses(
-            leading: FontAwesomeIcons.wallet,
-            title: 'Salary',
-            subtitle: 'Income',
-            trailing: 300,
-          ),
-        ],
+            BudgetCard(),
+            Center(child: CategoryFilters()),
+            const SizedBox(height: 25),
+            Text(
+              'Recent expenses',
+              style: AppTextStyles.onPrimarySmall.copyWith(
+                color: Colors.black,
+                fontSize: 19,
+                fontWeight: FontWeight.w600,
+                fontFamily: 'Regular',
+              ),
+            ),
+            const SizedBox(height: 10),
+            ListItemExpenses(
+              leading: FontAwesomeIcons.utensils,
+              title: 'Lunch',
+              subtitle: 'Food',
+              trailing: -50.0,
+            ),
+            ListItemExpenses(
+              leading: FontAwesomeIcons.car,
+              title: 'Uber',
+              subtitle: 'Transportation',
+              trailing: 50.0,
+            ),
+            ListItemExpenses(
+              leading: FontAwesomeIcons.bolt,
+              title: 'Electricity',
+              subtitle: 'Bills',
+              trailing: -100,
+            ),
+            ListItemExpenses(
+              leading: FontAwesomeIcons.wallet,
+              title: 'Salary',
+              subtitle: 'Income',
+              trailing: 300,
+            ),
+          ],
+        ),
       ),
     );
   }

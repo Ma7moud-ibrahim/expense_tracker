@@ -1,4 +1,4 @@
-import 'package:expense_tracker/Features/home/presentation/views/home_view.dart';
+import 'package:expense_tracker/core/navigation/app_route.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       theme: ThemeData.light(),
-      home: HomeView(),
+      home: AppRoute(),
     );
   }
 }

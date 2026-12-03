@@ -1,3 +1,4 @@
+import 'package:expense_tracker/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class StatsView extends StatelessWidget {
@@ -5,6 +6,6 @@ class StatsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return Scaffold(backgroundColor: AppColors.background, body: Container());
   }
 }
