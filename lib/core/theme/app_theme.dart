@@ -8,6 +8,7 @@ class AppColors {
   static final muted = const Color(0xFFF7F8FA).withAlpha(240);
   static const income = Color(0xFF3DBE8B);
   static const expense = Color(0xFFE5484D);
+  static const prown = Color(0xFFF0F0FB);
 }
 
 ThemeData buildTheme() {
