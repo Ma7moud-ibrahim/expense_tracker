@@ -34,7 +34,7 @@ class _CustomFieldTextViewState extends State<CustomFieldTextView> {
     final isPassword = widget.keyboardType == TextInputType.visiblePassword;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
       child: TextField(
         controller: _controller,
 

@@ -1,10 +1,15 @@
+import 'package:expense_tracker/Features/expenses/presentation/views/widgets/expenses_view_body.dart';
+import 'package:expense_tracker/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
-class ExpensesView extends StatelessWidget {
-  const ExpensesView({super.key});
+class AddExpensesView extends StatelessWidget {
+  const AddExpensesView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(child: ExpensesViewBody()),
+    );
   }
 }

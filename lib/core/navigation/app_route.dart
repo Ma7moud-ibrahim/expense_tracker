@@ -1,5 +1,5 @@
 import 'package:animated_notch_bottom_bar/animated_notch_bottom_bar/animated_notch_bottom_bar.dart';
-import 'package:expense_tracker/Features/home/presentation/views/add_expense_view.dart';
+import 'package:expense_tracker/Features/expenses/presentation/views/expenses_view.dart';
 import 'package:expense_tracker/Features/home/presentation/views/home_view.dart';
 import 'package:expense_tracker/Features/stats/presentation/views/stats_view.dart';
 import 'package:expense_tracker/Features/settings/presentation/views/settings_view.dart';
@@ -37,7 +37,7 @@ class _AppRouteState extends State<AppRoute> {
   // Open Add Expense screen
   void _openAddExpense() {
     Navigator.of(context)
-        .push(MaterialPageRoute(builder: (context) => const AddExpenseView()));
+        .push(MaterialPageRoute(builder: (context) => const AddExpensesView()));
   }
 
   @override
