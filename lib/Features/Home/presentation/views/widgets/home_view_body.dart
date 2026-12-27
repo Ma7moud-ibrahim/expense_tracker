@@ -1,7 +1,7 @@
-import 'package:expense_tracker/Features/home/presentation/views/widgets/Category_filters.dart';
-import 'package:expense_tracker/Features/home/presentation/views/widgets/budget_card.dart';
-import 'package:expense_tracker/Features/home/presentation/views/widgets/home_header.dart';
-import 'package:expense_tracker/Features/home/presentation/views/widgets/list_item_expenses.dart';
+import 'package:expense_tracker/Features/Home/presentation/views/widgets/category_filters.dart';
+import 'package:expense_tracker/Features/Home/presentation/views/widgets/budget_card.dart';
+import 'package:expense_tracker/Features/Home/presentation/views/widgets/home_header.dart';
+import 'package:expense_tracker/Features/Home/presentation/views/widgets/list_item_expenses.dart';
 import 'package:expense_tracker/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';

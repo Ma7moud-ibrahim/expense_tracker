@@ -1,4 +1,4 @@
-import 'package:expense_tracker/Features/splash/presentation/views/widgets/onboarding_navigation_controls.dart';
+import 'package:expense_tracker/Features/Splash/presentation/views/widgets/onboarding_navigation_controls.dart';
 import 'package:expense_tracker/core/widgets/feature_header.dart';
 import 'package:flutter/material.dart';
 

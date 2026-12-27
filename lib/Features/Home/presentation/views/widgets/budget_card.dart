@@ -1,4 +1,4 @@
-import 'package:expense_tracker/Features/home/presentation/views/widgets/budget_progress_bar.dart';
+import 'package:expense_tracker/Features/Home/presentation/views/widgets/budget_progress_bar.dart';
 import 'package:expense_tracker/core/theme/app_text_styles.dart';
 import 'package:expense_tracker/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';

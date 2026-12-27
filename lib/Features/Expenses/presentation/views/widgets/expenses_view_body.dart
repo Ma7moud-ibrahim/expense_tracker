@@ -1,6 +1,6 @@
-import 'package:expense_tracker/Features/expenses/presentation/view_model/expense_category.dart';
-import 'package:expense_tracker/Features/expenses/presentation/views/widgets/amount_input_section.dart';
-import 'package:expense_tracker/Features/expenses/presentation/views/widgets/category_grid_section.dart';
+import 'package:expense_tracker/Features/Expenses/presentation/view_model/expense_category.dart';
+import 'package:expense_tracker/Features/Expenses/presentation/views/widgets/amount_input_section.dart';
+import 'package:expense_tracker/Features/Expenses/presentation/views/widgets/category_grid_section.dart';
 import 'package:expense_tracker/core/theme/app_text_styles.dart';
 import 'package:expense_tracker/core/theme/app_theme.dart';
 import 'package:expense_tracker/core/widgets/category_name.dart';

@@ -1,5 +1,5 @@
-import 'package:expense_tracker/Features/stats/presentation/views/widgets/charts/category_expenses_chart.dart';
-import 'package:expense_tracker/Features/stats/presentation/views/widgets/charts/monthly_expenses_chart.dart';
+import 'package:expense_tracker/Features/Stats/presentation/views/widgets/charts/category_expenses_chart.dart';
+import 'package:expense_tracker/Features/Stats/presentation/views/widgets/charts/monthly_expenses_chart.dart';
 import 'package:expense_tracker/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 

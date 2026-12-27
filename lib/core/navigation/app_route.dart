@@ -1,7 +1,7 @@
 import 'package:animated_notch_bottom_bar/animated_notch_bottom_bar/animated_notch_bottom_bar.dart';
-import 'package:expense_tracker/Features/expenses/presentation/views/expenses_view.dart';
-import 'package:expense_tracker/Features/home/presentation/views/home_view.dart';
-import 'package:expense_tracker/Features/stats/presentation/views/stats_view.dart';
+import 'package:expense_tracker/Features/Expenses/presentation/views/expenses_view.dart';
+import 'package:expense_tracker/Features/Home/presentation/views/home_view.dart';
+import 'package:expense_tracker/Features/Stats/presentation/views/stats_view.dart';
 import 'package:expense_tracker/Features/settings/presentation/views/settings_view.dart';
 import 'package:expense_tracker/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';

@@ -1,5 +1,5 @@
-import 'package:expense_tracker/Features/expenses/presentation/view_model/expense_category.dart';
-import 'package:expense_tracker/Features/expenses/presentation/views/widgets/category_item_card.dart';
+import 'package:expense_tracker/Features/Expenses/presentation/view_model/expense_category.dart';
+import 'package:expense_tracker/Features/Expenses/presentation/views/widgets/category_item_card.dart';
 import 'package:flutter/material.dart';
 
 class CategoryGridSection extends StatelessWidget {
