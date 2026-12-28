@@ -1,10 +1,10 @@
+import 'package:expense_tracker/core/theme/app_text_styles.dart';
 import 'package:expense_tracker/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class CategoryItemCard extends StatelessWidget {
   final String name;
-  final FaIconData icon;
+  final IconData icon;
   final bool isSelected;
   final VoidCallback onTap;
 
@@ -20,8 +20,8 @@ class CategoryItemCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final bgColor = isSelected ? AppColors.primary : Colors.white;
     final circleColor = isSelected ? Colors.white : AppColors.prown;
-    final iconColor = isSelected ? AppColors.primary : AppColors.primary;
-    final textColor = isSelected ? Colors.white : Colors.blueGrey;
+    final iconColor = AppColors.primary;
+    final textColor = isSelected ? Colors.white : const Color(0xFF25252B);
 
     return InkWell(
       onTap: onTap,
@@ -41,18 +41,14 @@ class CategoryItemCard extends StatelessWidget {
                 color: circleColor,
                 shape: BoxShape.circle,
               ),
-              child: Center(child: FaIcon(icon, size: 17, color: iconColor)),
+              child: Center(child: Icon(icon, size: 22, color: iconColor)),
             ),
             const SizedBox(height: 8),
             Text(
               name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                color: textColor,
-              ),
+              style: AppTextStyles.label.copyWith(color: textColor),
             ),
           ],
         ),
