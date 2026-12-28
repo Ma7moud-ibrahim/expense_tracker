@@ -1,3 +1,4 @@
+import 'package:expense_tracker/Features/stats/presentation/view_model/category_data_model.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
@@ -5,11 +6,11 @@ class CategoryExpensesChart extends StatelessWidget {
   const CategoryExpensesChart({super.key});
 
   // Temporary sample data
-  final List<_CategoryData> categories = const [
-    _CategoryData(name: 'Food', percentage: 40, color: Color(0xFF5B5BD6)),
-    _CategoryData(name: 'Transport', percentage: 25, color: Color(0xFF3DBE8B)),
-    _CategoryData(name: 'Bills', percentage: 20, color: Color(0xFFE5484D)),
-    _CategoryData(name: 'Other', percentage: 15, color: Color(0xFFCBCBF3)),
+  final List<CategoryData> categories = const [
+    CategoryData(name: 'Food', percentage: 40, color: Color(0xFF5B5BD6)),
+    CategoryData(name: 'Transport', percentage: 25, color: Color(0xFF3DBE8B)),
+    CategoryData(name: 'Bills', percentage: 20, color: Color(0xFFE5484D)),
+    CategoryData(name: 'Other', percentage: 15, color: Color(0xFFCBCBF3)),
   ];
 
   @override
@@ -112,17 +113,4 @@ class CategoryExpensesChart extends StatelessWidget {
       ),
     );
   }
-}
-
-// Category data model
-class _CategoryData {
-  final String name;
-  final int percentage;
-  final Color color;
-
-  const _CategoryData({
-    required this.name,
-    required this.percentage,
-    required this.color,
-  });
 }
