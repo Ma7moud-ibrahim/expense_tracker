@@ -1,4 +1,4 @@
-import 'package:expense_tracker/Features/expenses/presentation/view_model/models/expense_category.dart';
+import 'package:expense_tracker/Features/expenses/data/model/expense_category.dart';
 import 'package:expense_tracker/Features/expenses/presentation/views/widgets/category_item_card.dart';
 import 'package:flutter/material.dart';
 

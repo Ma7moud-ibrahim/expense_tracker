@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:expense_tracker/Features/expenses/presentation/view_model/models/expense_category.dart';
+import 'package:expense_tracker/Features/expenses/data/model/expense_category.dart';
 
 class ExpenseModel {
   final int? id;

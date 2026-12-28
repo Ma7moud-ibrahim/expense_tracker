@@ -1,4 +1,4 @@
-import 'package:expense_tracker/Features/expenses/presentation/view_model/models/expense_category.dart';
+import 'package:expense_tracker/Features/expenses/data/model/expense_category.dart';
 import 'package:expense_tracker/Features/expenses/presentation/views/widgets/amount_input_section.dart';
 import 'package:expense_tracker/Features/expenses/presentation/views/widgets/category_grid_section.dart';
 import 'package:expense_tracker/core/theme/app_text_styles.dart';
