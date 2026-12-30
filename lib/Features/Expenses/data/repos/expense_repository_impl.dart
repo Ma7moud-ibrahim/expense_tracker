@@ -1,5 +1,5 @@
 import 'package:expense_tracker/Features/expenses/data/data_source/expense_local_data_source.dart';
-import 'package:expense_tracker/Features/expenses/data/model/expense.dart';
+import 'package:expense_tracker/Features/expenses/data/model/expense_model.dart';
 import 'package:expense_tracker/Features/expenses/data/repos/expense_repository.dart';
 
 class ExpenseRepositoryImpl extends ExpenseRepository {

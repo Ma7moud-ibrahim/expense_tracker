@@ -8,40 +8,32 @@ class CustomFieldTextView extends StatefulWidget {
     this.suffix,
     required this.keyboardType,
     required this.hintFeild,
+    this.controller,
   });
 
   final String hintText;
   final IconData? suffix;
   final TextInputType keyboardType;
   final String hintFeild;
+  final TextEditingController? controller;
+
   @override
   State<CustomFieldTextView> createState() => _CustomFieldTextViewState();
 }
 
 class _CustomFieldTextViewState extends State<CustomFieldTextView> {
-  final TextEditingController _controller = TextEditingController();
-
   bool _isPasswordVisible = false;
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     final isPassword = widget.keyboardType == TextInputType.visiblePassword;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: TextField(
-        controller: _controller,
-
+        controller: widget.controller,
         obscureText: isPassword && !_isPasswordVisible,
-
         keyboardType: widget.keyboardType,
-
         decoration: InputDecoration(
           hintText: widget.hintFeild,
           label: Text(
@@ -52,7 +44,6 @@ class _CustomFieldTextViewState extends State<CustomFieldTextView> {
               fontWeight: FontWeight.w600,
             ),
           ),
-
           suffixIcon: isPassword
               ? IconButton(
                   onPressed: () {
@@ -68,7 +59,6 @@ class _CustomFieldTextViewState extends State<CustomFieldTextView> {
                   ),
                 )
               : null,
-
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16),
             borderSide: const BorderSide(color: AppColors.primary),

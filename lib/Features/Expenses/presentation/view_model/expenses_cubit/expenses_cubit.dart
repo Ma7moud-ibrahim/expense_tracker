@@ -1,4 +1,4 @@
-import 'package:expense_tracker/Features/expenses/data/model/expense.dart';
+import 'package:expense_tracker/Features/expenses/data/model/expense_model.dart';
 import 'package:expense_tracker/Features/expenses/data/repos/expense_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

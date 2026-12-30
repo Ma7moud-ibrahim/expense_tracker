@@ -1,6 +1,6 @@
 import 'package:expense_tracker/Features/expenses/data/data_source/expense_database.dart';
 import 'package:expense_tracker/Features/expenses/data/data_source/expense_local_data_source.dart';
-import 'package:expense_tracker/Features/expenses/data/model/expense.dart';
+import 'package:expense_tracker/Features/expenses/data/model/expense_model.dart';
 
 class ExpenseLocalDataSourceImpl extends ExpenseLocalDataSource {
   final ExpenseDatabase database;
