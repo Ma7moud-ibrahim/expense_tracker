@@ -1,9 +1,7 @@
 import 'package:expense_tracker/Features/expenses/data/model/expense_category.dart';
-import 'package:expense_tracker/Features/expenses/data/model/expense_model.dart';
 import 'package:expense_tracker/Features/expenses/presentation/view_model/expenses_cubit/expenses_cubit.dart';
 import 'package:expense_tracker/Features/expenses/presentation/views/widgets/amount_input_section.dart';
 import 'package:expense_tracker/Features/expenses/presentation/views/widgets/category_grid_section.dart';
-import 'package:expense_tracker/core/theme/app_text_styles.dart';
 import 'package:expense_tracker/core/theme/app_theme.dart';
 import 'package:expense_tracker/core/widgets/category_name.dart';
 import 'package:expense_tracker/core/widgets/custom_button.dart';
@@ -74,8 +72,6 @@ class _ExpensesViewBodyState extends State<ExpensesViewBody> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
       children: [
-        Text('Add expense', style: AppTextStyles.monthTitle),
-
         AmountInputSection(controller: _amountController),
 
         CategoryName(name: 'Category'),

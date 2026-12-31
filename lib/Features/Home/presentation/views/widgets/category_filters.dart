@@ -1,46 +1,64 @@
+import 'package:expense_tracker/Features/expenses/data/model/expense_category.dart';
 import 'package:flutter/material.dart';
 
-class CategoryFilters extends StatefulWidget {
-  const CategoryFilters({super.key});
+class CategoryFilters extends StatelessWidget {
+  const CategoryFilters({
+    super.key,
+    required this.selectedCategory,
+    required this.onCategorySelected,
+  });
 
-  @override
-  State<CategoryFilters> createState() => _CategoryFiltersState();
-}
+  final ExpenseCategory? selectedCategory;
+  final ValueChanged<ExpenseCategory?> onCategorySelected;
 
-class _CategoryFiltersState extends State<CategoryFilters> {
-  final List<String> categories = ['All', 'Food', 'Transport', 'Bills'];
-
-  String selectedCategory = 'All';
+  String _formatCategory(String name) {
+    return name[0].toUpperCase() + name.substring(1);
+  }
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
-        children: categories.map((category) {
-          final isSelected = selectedCategory == category;
-
-          return Padding(
+        children: [
+          Padding(
             padding: const EdgeInsets.only(right: 10),
             child: ChoiceChip(
-              label: Text(category, style: TextStyle(fontSize: 16)),
-              selected: isSelected,
-              onSelected: (selected) {
-                setState(() {
-                  selectedCategory = category;
-                });
-              },
+              label: const Text('All'),
+              selected: selectedCategory == null,
+              onSelected: (_) => onCategorySelected(null),
               showCheckmark: false,
               backgroundColor: Colors.white,
               selectedColor: Colors.indigo,
               labelStyle: TextStyle(
-                color: isSelected ? Colors.white : Colors.black,
+                color: selectedCategory == null ? Colors.white : Colors.black,
               ),
               shape: const StadiumBorder(),
               side: BorderSide.none,
             ),
-          );
-        }).toList(),
+          ),
+
+          ...ExpenseCategory.values.map((category) {
+            final isSelected = selectedCategory == category;
+
+            return Padding(
+              padding: const EdgeInsets.only(right: 10),
+              child: ChoiceChip(
+                label: Text(_formatCategory(category.name)),
+                selected: isSelected,
+                onSelected: (_) => onCategorySelected(category),
+                showCheckmark: false,
+                backgroundColor: Colors.white,
+                selectedColor: Colors.indigo,
+                labelStyle: TextStyle(
+                  color: isSelected ? Colors.white : Colors.black,
+                ),
+                shape: const StadiumBorder(),
+                side: BorderSide.none,
+              ),
+            );
+          }),
+        ],
       ),
     );
   }

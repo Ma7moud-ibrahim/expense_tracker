@@ -4,22 +4,27 @@ import 'package:expense_tracker/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class BudgetCard extends StatelessWidget {
-  const BudgetCard({super.key});
+  const BudgetCard({super.key, required this.spent, required this.userBudget});
+
+  final double spent;
+  final double userBudget;
 
   @override
   Widget build(BuildContext context) {
+    final percentage = userBudget <= 0
+        ? 0
+        : ((spent / userBudget) * 100).round();
+
     return Container(
       height: 200,
       width: double.infinity,
       margin: const EdgeInsets.symmetric(vertical: 20),
-
       decoration: BoxDecoration(
         color: AppColors.primary,
         borderRadius: BorderRadius.circular(24),
       ),
-
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(16),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,25 +34,18 @@ class BudgetCard extends StatelessWidget {
               style: AppTextStyles.onPrimarySmall.copyWith(
                 color: Colors.white,
                 fontSize: 19,
-                fontWeight: FontWeight.w400,
-                fontFamily: 'Regular',
               ),
             ),
-            const SizedBox(height: 10),
             Text(
-              'EGP 8,420',
+              'EGP ${spent.toStringAsFixed(2)}',
               style: AppTextStyles.monthTotal.copyWith(color: Colors.white),
             ),
-            const SizedBox(height: 10),
-            BudgetProgressBar(spent: 8420, userBudget: 13500),
-            const SizedBox(height: 10),
+            BudgetProgressBar(spent: spent, userBudget: userBudget),
             Text(
-              '63% of EGP 13,500 budget',
+              '$percentage% of EGP ${userBudget.toStringAsFixed(2)} budget',
               style: AppTextStyles.onPrimarySmall.copyWith(
                 color: Colors.white,
-                fontSize: 19,
-                fontWeight: FontWeight.w400,
-                fontFamily: 'Regular',
+                fontSize: 15,
               ),
             ),
           ],
