@@ -2,8 +2,10 @@ import 'package:animated_notch_bottom_bar/animated_notch_bottom_bar/animated_not
 import 'package:expense_tracker/Features/Expenses/presentation/views/expenses_view.dart';
 import 'package:expense_tracker/Features/Home/presentation/views/home_view.dart';
 import 'package:expense_tracker/Features/Stats/presentation/views/stats_view.dart';
+import 'package:expense_tracker/Features/budget/data/repos/budget_repository.dart';
 import 'package:expense_tracker/Features/settings/presentation/views/settings_view.dart';
 import 'package:expense_tracker/Features/expenses/data/repos/expense_repository.dart';
+import 'package:expense_tracker/Features/budget/presentation/view_model/budget_cubit/budget_cubit.dart';
 import 'package:expense_tracker/Features/expenses/presentation/view_model/expenses_cubit/expenses_cubit.dart';
 import 'package:expense_tracker/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -56,9 +58,18 @@ class _AppRouteState extends State<AppRoute> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          ExpensesCubit(context.read<ExpenseRepository>())..getExpense(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<ExpensesCubit>(
+          create: (context) =>
+              ExpensesCubit(context.read<ExpenseRepository>())..getExpense(),
+        ),
+
+        BlocProvider<BudgetCubit>(
+          create: (context) => BudgetCubit(context.read<BudgetRepository>())
+            ..getBudget(month: DateTime.now().month, year: DateTime.now().year),
+        ),
+      ],
       child: Builder(
         builder: (context) {
           return Scaffold(
