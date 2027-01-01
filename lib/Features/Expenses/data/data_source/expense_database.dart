@@ -9,9 +9,7 @@ class ExpenseDatabase {
   static Database? _database;
 
   Future<Database> get database async {
-    if (_database != null) {
-      return _database!;
-    }
+    if (_database != null) return _database!;
 
     _database = await _initDatabase();
     return _database!;
@@ -22,19 +20,46 @@ class ExpenseDatabase {
 
     final path = join(databasePath, 'expense_tracker.db');
 
-    return openDatabase(path, version: 1, onCreate: _createDatabase);
-  }
+    return await openDatabase(
+      path,
+      version: 2,
 
-  Future<void> _createDatabase(Database db, int version) async {
-    await db.execute('''
-      CREATE TABLE expenses (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        amount REAL NOT NULL,
-        currency TEXT NOT NULL,
-        category TEXT NOT NULL,
-        date INTEGER NOT NULL,
-        note TEXT
-      )
-    ''');
+      onCreate: (db, version) async {
+        await db.execute('''
+          CREATE TABLE expenses (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            amount REAL NOT NULL,
+            currency TEXT NOT NULL,
+            category TEXT NOT NULL,
+            date INTEGER NOT NULL,
+            note TEXT
+          )
+        ''');
+
+        await db.execute('''
+          CREATE TABLE budgets (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            amount REAL NOT NULL,
+            month INTEGER NOT NULL,
+            year INTEGER NOT NULL,
+            UNIQUE(month, year)
+          )
+        ''');
+      },
+
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await db.execute('''
+            CREATE TABLE budgets (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              amount REAL NOT NULL,
+              month INTEGER NOT NULL,
+              year INTEGER NOT NULL,
+              UNIQUE(month, year)
+            )
+          ''');
+        }
+      },
+    );
   }
 }

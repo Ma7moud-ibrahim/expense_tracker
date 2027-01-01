@@ -9,7 +9,7 @@ final class ExpensesSuccess extends ExpensesState {}
 final class ExpensesFailure extends ExpensesState {
   final String errorMessage;
 
-  new({required this.errorMessage});
+  ExpensesFailure({required this.errorMessage});
 }
 
 final class ExpensesLoading extends ExpensesState {}
