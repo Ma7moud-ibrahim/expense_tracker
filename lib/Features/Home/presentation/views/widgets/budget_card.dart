@@ -1,7 +1,10 @@
 import 'package:expense_tracker/Features/Home/presentation/views/widgets/budget_progress_bar.dart';
+import 'package:expense_tracker/Features/budget/presentation/view_model/budget_cubit/budget_cubit.dart';
+import 'package:expense_tracker/Features/budget/presentation/views/set_budget_view.dart';
 import 'package:expense_tracker/core/theme/app_text_styles.dart';
 import 'package:expense_tracker/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class BudgetCard extends StatelessWidget {
   const BudgetCard({super.key, required this.spent, required this.userBudget});
@@ -11,6 +14,8 @@ class BudgetCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final budgetCubit = context.read<BudgetCubit>();
+
     final percentage = userBudget <= 0
         ? 0
         : ((spent / userBudget) * 100).round();
@@ -29,12 +34,32 @@ class BudgetCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Spent this month',
-              style: AppTextStyles.onPrimarySmall.copyWith(
-                color: Colors.white,
-                fontSize: 19,
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Spent this month',
+                  style: AppTextStyles.onPrimarySmall.copyWith(
+                    color: Colors.white,
+                    fontSize: 19,
+                  ),
+                ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => BlocProvider.value(
+                          value: budgetCubit,
+                          child: const SetBudgetView(),
+                        ),
+                      ),
+                    );
+                  },
+                  style: TextButton.styleFrom(foregroundColor: Colors.white),
+                  child: Text(userBudget <= 0 ? 'Set Budget' : 'Edit Budget'),
+                ),
+              ],
             ),
             Text(
               'EGP ${spent.toStringAsFixed(2)}',
