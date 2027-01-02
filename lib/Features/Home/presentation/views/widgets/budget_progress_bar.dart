@@ -16,11 +16,15 @@ class BudgetProgressBar extends StatelessWidget {
         ? 0.0
         : (spent / userBudget).clamp(0.0, 1.0).toDouble();
 
+    final bool isOverBudget = userBudget > 0 && spent > userBudget;
+
     return LinearProgressIndicator(
       value: progress,
       minHeight: 8,
       backgroundColor: Colors.white.withAlpha(64),
-      valueColor: const AlwaysStoppedAnimation(Colors.white),
+      valueColor: AlwaysStoppedAnimation<Color>(
+        isOverBudget ? Colors.redAccent : Colors.white,
+      ),
       borderRadius: BorderRadius.circular(8),
     );
   }

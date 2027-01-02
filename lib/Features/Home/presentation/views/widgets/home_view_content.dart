@@ -45,6 +45,15 @@ class _HomeViewContentState extends State<HomeViewContent> {
   double _calculateMonthlySpent() {
     final now = DateTime.now();
 
+    debugPrint('Current Date: $now');
+
+    for (final expense in widget.expenses) {
+      debugPrint(
+        'Expense Amount: ${expense.amount} | '
+        'Expense Date: ${expense.date}',
+      );
+    }
+
     return widget.expenses
         .where(
           (expense) =>

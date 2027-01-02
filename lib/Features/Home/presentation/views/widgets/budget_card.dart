@@ -14,11 +14,11 @@ class BudgetCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final budgetCubit = context.read<BudgetCubit>();
-
     final percentage = userBudget <= 0
         ? 0
         : ((spent / userBudget) * 100).round();
+
+    final isOverBudget = userBudget > 0 && spent > userBudget;
 
     return Container(
       height: 200,
@@ -46,6 +46,8 @@ class BudgetCard extends StatelessWidget {
                 ),
                 TextButton(
                   onPressed: () {
+                    final budgetCubit = context.read<BudgetCubit>();
+
                     Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -61,13 +63,20 @@ class BudgetCard extends StatelessWidget {
                 ),
               ],
             ),
+
             Text(
               'EGP ${spent.toStringAsFixed(2)}',
               style: AppTextStyles.monthTotal.copyWith(color: Colors.white),
             ),
+
             BudgetProgressBar(spent: spent, userBudget: userBudget),
+
             Text(
-              '$percentage% of EGP ${userBudget.toStringAsFixed(2)} budget',
+              userBudget <= 0
+                  ? 'No budget set'
+                  : isOverBudget
+                  ? 'Over budget by EGP ${(spent - userBudget).toStringAsFixed(2)}'
+                  : '$percentage% of EGP ${userBudget.toStringAsFixed(2)} budget',
               style: AppTextStyles.onPrimarySmall.copyWith(
                 color: Colors.white,
                 fontSize: 15,
