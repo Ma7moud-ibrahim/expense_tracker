@@ -23,6 +23,17 @@ class _SetBudgetViewState extends State<SetBudgetView> {
     super.dispose();
   }
 
+  @override
+  void initState() {
+    super.initState();
+
+    final state = context.read<BudgetCubit>().state;
+
+    if (state is BudgetLoaded && state.budget != null) {
+      _budgetController.text = state.budget!.amount.toString();
+    }
+  }
+
   void _saveBudget() {
     if (!_formKey.currentState!.validate()) {
       return;

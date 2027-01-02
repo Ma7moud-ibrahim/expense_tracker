@@ -1,6 +1,6 @@
 import 'package:expense_tracker/Features/budget/presentation/view_model/budget_cubit/budget_cubit.dart';
 import 'package:expense_tracker/Features/budget/presentation/view_model/budget_cubit/budget_state.dart';
-import 'package:expense_tracker/Features/Home/presentation/views/widgets/budget_card.dart';
+import 'package:expense_tracker/Features/home/presentation/views/widgets/budget_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
