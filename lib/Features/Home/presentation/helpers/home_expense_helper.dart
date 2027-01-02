@@ -5,6 +5,12 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 class HomeExpenseHelper {
   const HomeExpenseHelper._();
 
+  static String formatDate(DateTime date) {
+    final day = date.day.toString().padLeft(2, '0');
+    final month = date.month.toString().padLeft(2, '0');
+    return '$day/$month/${date.year}';
+  }
+
   static List<ExpenseModel> getMonthlyExpenses(
     List<ExpenseModel> expenses,
     DateTime month,

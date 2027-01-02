@@ -1,3 +1,4 @@
+import 'package:expense_tracker/Features/home/presentation/views/widgets/expense_details.dart';
 import 'package:expense_tracker/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -18,73 +19,58 @@ class ListItemExpenses extends StatelessWidget {
   final double trailing;
   final DateTime date;
 
-  String _formatDate(DateTime date) {
-    final day = date.day.toString().padLeft(2, '0');
-    final month = date.month.toString().padLeft(2, '0');
-
-    return '$day/$month/${date.year}';
-  }
-
   @override
   Widget build(BuildContext context) {
-    final isPositive = trailing >= 0;
-
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 8),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
-            CircleAvatar(child: FaIcon(leading)),
-
+            _ExpenseLeadingIcon(icon: leading),
             const SizedBox(width: 12),
-
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.listItemTitle.copyWith(fontSize: 16),
-                  ),
-
-                  const SizedBox(height: 3),
-
-                  Text(
-                    subtitle,
-                    style: AppTextStyles.listItemSubtitle.copyWith(
-                      fontSize: 13,
-                      color: Colors.grey[600],
-                    ),
-                  ),
-
-                  const SizedBox(height: 3),
-
-                  Text(
-                    _formatDate(date),
-                    style: AppTextStyles.listItemSubtitle.copyWith(
-                      fontSize: 11,
-                      color: Colors.grey[500],
-                    ),
-                  ),
-                ],
+              child: ExpenseDetails(
+                title: title,
+                subtitle: subtitle,
+                date: date,
               ),
             ),
-
             const SizedBox(width: 8),
-
-            Text(
-              '${isPositive ? '+' : '-'}EGP ${trailing.abs().toStringAsFixed(2)}',
-              style: AppTextStyles.listItemAmount.copyWith(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-                color: isPositive ? Colors.green : Colors.red,
-              ),
-            ),
+            _ExpenseAmount(amount: trailing),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _ExpenseLeadingIcon extends StatelessWidget {
+  const _ExpenseLeadingIcon({required this.icon});
+
+  final FaIconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return CircleAvatar(child: FaIcon(icon));
+  }
+}
+
+class _ExpenseAmount extends StatelessWidget {
+  const _ExpenseAmount({required this.amount});
+
+  final double amount;
+
+  @override
+  Widget build(BuildContext context) {
+    final isPositive = amount >= 0;
+
+    return Text(
+      '${isPositive ? '+' : '-'}EGP ${amount.abs().toStringAsFixed(2)}',
+      style: AppTextStyles.listItemAmount.copyWith(
+        fontSize: 14,
+        fontWeight: FontWeight.bold,
+        color: isPositive ? Colors.green : Colors.red,
       ),
     );
   }
