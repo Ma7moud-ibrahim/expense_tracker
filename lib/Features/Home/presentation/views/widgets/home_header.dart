@@ -3,15 +3,9 @@ import 'package:expense_tracker/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class HomeHeader extends StatelessWidget {
-  const HomeHeader({
-    super.key,
-    required this.name,
-    required this.month,
-    required this.userImage,
-  });
+  const HomeHeader({super.key, required this.name, required this.userImage});
 
   final String name;
-  final String month;
   final String userImage;
 
   @override
@@ -28,7 +22,8 @@ class HomeHeader extends StatelessWidget {
                 color: AppColors.text.withAlpha(170),
               ),
             ),
-            Text(month, style: AppTextStyles.monthTitle),
+            const SizedBox(height: 4),
+            Text('Welcome back!', style: AppTextStyles.monthTitle),
           ],
         ),
         CircleAvatar(radius: 30, backgroundImage: AssetImage(userImage)),
