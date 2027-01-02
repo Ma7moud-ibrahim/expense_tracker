@@ -19,4 +19,9 @@ class BudgetRepositoryImpl extends BudgetRepository {
   }) async {
     return await localDataSource.getBudget(month: month, year: year);
   }
+
+  @override
+  Future<List<BudgetModel>> getAllBudgets() async {
+    return await localDataSource.getAllBudgets();
+  }
 }

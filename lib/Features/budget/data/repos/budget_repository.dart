@@ -4,4 +4,5 @@ abstract class BudgetRepository {
   Future<void> saveBudget(BudgetModel budget);
 
   Future<BudgetModel?> getBudget({required int month, required int year});
+  Future<List<BudgetModel>> getAllBudgets();
 }

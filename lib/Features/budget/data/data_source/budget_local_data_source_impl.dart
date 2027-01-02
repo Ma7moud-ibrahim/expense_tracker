@@ -39,4 +39,15 @@ class BudgetLocalDataSourceImpl implements BudgetLocalDataSource {
 
     return BudgetModel.fromMap(result.first);
   }
+
+  @override
+  Future<List<BudgetModel>> getAllBudgets() async {
+    final db = await database.database;
+
+    final result = await db.query('budgets', orderBy: 'year DESC, month DESC');
+
+    return result.map((map) {
+      return BudgetModel.fromMap(map);
+    }).toList();
+  }
 }
