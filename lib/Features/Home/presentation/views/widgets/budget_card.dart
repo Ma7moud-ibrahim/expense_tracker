@@ -1,6 +1,8 @@
 import 'package:expense_tracker/Features/Home/presentation/views/widgets/budget_progress_bar.dart';
+import 'package:expense_tracker/Features/budget/presentation/budget_history_view.dart';
 import 'package:expense_tracker/Features/budget/presentation/view_model/budget_cubit/budget_cubit.dart';
 import 'package:expense_tracker/Features/budget/presentation/views/set_budget_view.dart';
+import 'package:expense_tracker/Features/expenses/presentation/view_model/expenses_cubit/expenses_cubit.dart';
 import 'package:expense_tracker/core/theme/app_text_styles.dart';
 import 'package:expense_tracker/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -44,22 +46,52 @@ class BudgetCard extends StatelessWidget {
                     fontSize: 19,
                   ),
                 ),
-                TextButton(
-                  onPressed: () {
-                    final budgetCubit = context.read<BudgetCubit>();
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextButton(
+                      onPressed: () {
+                        final budgetCubit = context.read<BudgetCubit>();
 
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => BlocProvider.value(
-                          value: budgetCubit,
-                          child: const SetBudgetView(),
-                        ),
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => BlocProvider.value(
+                              value: budgetCubit,
+                              child: const SetBudgetView(),
+                            ),
+                          ),
+                        );
+                      },
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white,
                       ),
-                    );
-                  },
-                  style: TextButton.styleFrom(foregroundColor: Colors.white),
-                  child: Text(userBudget <= 0 ? 'Set Budget' : 'Edit Budget'),
+                      child: Text(
+                        userBudget <= 0 ? 'Set Budget' : 'Edit Budget',
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: 'Budget History',
+                      onPressed: () {
+                        final budgetCubit = context.read<BudgetCubit>();
+                        final expensesCubit = context.read<ExpensesCubit>();
+
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => MultiBlocProvider(
+                              providers: [
+                                BlocProvider.value(value: budgetCubit),
+                                BlocProvider.value(value: expensesCubit),
+                              ],
+                              child: const BudgetHistoryView(),
+                            ),
+                          ),
+                        );
+                      },
+                      icon: const Icon(Icons.history, color: Colors.white),
+                    ),
+                  ],
                 ),
               ],
             ),
