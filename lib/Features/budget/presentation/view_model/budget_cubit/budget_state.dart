@@ -12,6 +12,15 @@ class BudgetLoaded extends BudgetState {
   BudgetLoaded(this.budget);
 }
 
+class BudgetHistoryLoaded extends BudgetLoaded {
+  final List<BudgetModel> budgets;
+
+  BudgetHistoryLoaded({
+    required BudgetModel? currentBudget,
+    required this.budgets,
+  }) : super(currentBudget);
+}
+
 class BudgetSuccess extends BudgetState {}
 
 class BudgetFailure extends BudgetState {

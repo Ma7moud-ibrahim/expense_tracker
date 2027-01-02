@@ -33,4 +33,29 @@ class BudgetCubit extends Cubit<BudgetState> {
       emit(BudgetFailure(e.toString()));
     }
   }
+
+  Future<void> getAllBudgets() async {
+    try {
+      final currentState = state;
+
+      BudgetModel? currentBudget;
+
+      if (currentState is BudgetLoaded) {
+        currentBudget = currentState.budget;
+      } else {
+        final now = DateTime.now();
+
+        currentBudget = await repository.getBudget(
+          month: now.month,
+          year: now.year,
+        );
+      }
+
+      final budgets = await repository.getAllBudgets();
+
+      emit(BudgetHistoryLoaded(currentBudget: currentBudget, budgets: budgets));
+    } catch (e) {
+      emit(BudgetFailure(e.toString()));
+    }
+  }
 }
