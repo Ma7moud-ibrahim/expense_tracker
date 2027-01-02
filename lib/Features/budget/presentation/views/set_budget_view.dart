@@ -1,8 +1,9 @@
 import 'package:expense_tracker/Features/budget/data/model/budget_model.dart';
+import 'package:expense_tracker/Features/budget/presentation/helpers/budget_form_helper.dart';
 import 'package:expense_tracker/Features/budget/presentation/view_model/budget_cubit/budget_cubit.dart';
 import 'package:expense_tracker/Features/budget/presentation/view_model/budget_cubit/budget_state.dart';
+import 'package:expense_tracker/Features/budget/presentation/views/widgets/budget_amount_field.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SetBudgetView extends StatefulWidget {
@@ -39,7 +40,7 @@ class _SetBudgetViewState extends State<SetBudgetView> {
       return;
     }
 
-    final amount = double.parse(_budgetController.text.trim());
+    final amount = BudgetFormHelper.parseAmount(_budgetController.text);
 
     final now = DateTime.now();
 
@@ -89,36 +90,7 @@ class _SetBudgetViewState extends State<SetBudgetView> {
 
                 const SizedBox(height: 30),
 
-                TextFormField(
-                  controller: _budgetController,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(
-                      RegExp(r'^\d*\.?\d{0,2}'),
-                    ),
-                  ],
-                  decoration: const InputDecoration(
-                    labelText: 'Budget amount',
-                    hintText: 'Enter amount',
-                    prefixIcon: Icon(Icons.account_balance_wallet),
-                    border: OutlineInputBorder(),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your budget';
-                    }
-
-                    final amount = double.tryParse(value.trim());
-
-                    if (amount == null || amount <= 0) {
-                      return 'Enter a valid amount greater than zero';
-                    }
-
-                    return null;
-                  },
-                ),
+                BudgetAmountField(controller: _budgetController),
 
                 const SizedBox(height: 30),
 
